@@ -1,39 +1,132 @@
-:root { --vert: #006e6e; --vert-clair: #e6f2f2; --encre: #1d2626; --gris: #5b6666; --fond: #fbfaf7; }
+/* Jolie Vitrine : tons chauds (crème, terre cuite, ocre, sauge), titres à empattements, petites touches faites main. */
+:root {
+  --creme: #f6efe4; --papier: #fffaf2; --encre: #2a211b; --doux: #6b5d52;
+  --terre: #b5532f; --terre-fonce: #8f3f22; --ocre: #e2b65c; --sauge: #6f7f5f; --trait: #e3d6c3;
+  --titre: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --main: "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--encre);
-  background: var(--fond); line-height: 1.6; font-size: 17px; }
-a { color: var(--vert); }
-.conteneur { max-width: 960px; margin: 0 auto; padding: 0 22px; }
-header.haut { padding: 22px 0; }
-header.haut .conteneur { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.logo { font-weight: 800; font-size: 22px; color: var(--vert); text-decoration: none; letter-spacing: -0.3px; }
-.bouton { display: inline-block; background: var(--vert); color: #fff; text-decoration: none; font-weight: 600;
-  padding: 13px 24px; border-radius: 10px; }
-.bouton:hover { background: #005656; }
-.bouton.leger { background: transparent; color: var(--vert); border: 2px solid var(--vert); padding: 9px 18px; }
-.accroche { padding-top: 56px; padding-bottom: 64px; }
-.accroche h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.8px; max-width: 760px; }
-.accroche p { font-size: 19px; color: var(--gris); max-width: 640px; margin: 0 0 28px; }
-section { padding: 56px 0; }
-section.teinte { background: var(--vert-clair); }
-h2 { font-size: 30px; margin: 0 0 28px; letter-spacing: -0.4px; }
-.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-.carte { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
-.carte h3 { margin: 0 0 8px; font-size: 19px; }
-.carte p { margin: 0; color: var(--gris); }
-.num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--vert); color: #fff;
-  align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
-.prix { font-size: 44px; font-weight: 800; color: var(--vert); margin: 6px 0; }
-.prix s { font-size: 22px; color: var(--gris); font-weight: 400; margin-left: 8px; }
-ul.coches { list-style: none; padding: 0; margin: 16px 0 0; }
-ul.coches li { padding-left: 28px; position: relative; margin: 8px 0; }
-ul.coches li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 800; }
-.faq details { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
-.faq summary { font-weight: 600; cursor: pointer; }
-.faq details p { color: var(--gris); margin: 10px 0 0; }
-footer { padding: 36px 0 48px; font-size: 14px; color: var(--gris); border-top: 1px solid #e4e4e0; }
-footer .conteneur { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
-.legal h1 { font-size: 32px; } .legal h2 { font-size: 21px; margin: 30px 0 8px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--creme); color: var(--encre); font: 18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img { max-width: 100%; display: block; }
+a { color: var(--terre-fonce); }
+h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: clamp(28px, 4.2vw, 40px); max-width: 22ch; }
+h3 { font-size: 22px; }
+p { margin: 0 0 1em; }
+.conteneur { max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.etroit { max-width: 720px; }
+
+/* En-tête */
+header.haut { padding-top: 20px; padding-bottom: 20px; }
+header.haut .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-family: var(--titre); font-size: 26px; font-weight: 600; color: var(--encre); text-decoration: none; white-space: nowrap; }
+.logo span { color: var(--terre); font-style: italic; }
+.lien-haut { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--ocre); padding-bottom: 2px; }
+
+/* Boutons : ombre pleine décalée, comme un tampon */
+.bouton { display: inline-block; background: var(--terre); color: #fff; font-weight: 700; text-decoration: none;
+  padding: 15px 26px; border-radius: 12px; border: 2px solid var(--encre); box-shadow: 4px 4px 0 var(--encre);
+  transition: transform .12s, box-shadow .12s; }
+.bouton:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); background: var(--terre-fonce); }
+.rassurance { font-size: 15px; color: var(--doux); margin-top: 14px; }
+
+/* Accroche */
+.accroche { padding-top: 40px; padding-bottom: 70px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+.surtitre { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sauge); margin-bottom: 14px; }
+.accroche h1 { font-size: clamp(36px, 5.6vw, 60px); letter-spacing: -.5px; }
+.souligne { position: relative; white-space: nowrap; }
+.souligne svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .4em; }
+.accroche .intro { font-size: 20px; color: var(--doux); max-width: 34em; }
+.billet { background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: 30px 28px 24px;
+  transform: rotate(1.6deg); box-shadow: 6px 8px 0 rgba(42,33,27,.12); position: relative; }
+.billet::before { content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(226,182,92,.7); transform: rotate(-3deg); }
+.billet h3 { font-family: var(--main); font-weight: 400; font-size: 26px; color: var(--terre); }
+.billet ul { list-style: none; padding: 0; margin: 0; }
+.billet li { padding: 9px 0 9px 30px; border-bottom: 1px dashed var(--trait); position: relative; }
+.billet li:last-child { border-bottom: 0; }
+.billet li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 14px; height: 7px;
+  border-left: 3px solid var(--sauge); border-bottom: 3px solid var(--sauge); transform: rotate(-45deg); }
+
+/* Sections */
+section { padding-top: 80px; padding-bottom: 80px; }
+.papier { background: var(--papier); border-top: 2px solid var(--trait); border-bottom: 2px solid var(--trait); }
+.vague { display: block; width: 100%; height: 28px; margin-bottom: -2px; }
+.symptomes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.symptomes li { background: var(--creme); border-left: 5px solid var(--ocre); padding: 14px 18px; border-radius: 0 10px 10px 0; }
+.chute { font-family: var(--titre); font-size: 24px; font-style: italic; margin-top: 30px; }
+
+.deux-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-top: 34px; }
+.change p { padding-left: 22px; border-left: 2px solid var(--trait); }
+.change strong { display: block; font-family: var(--titre); font-size: 21px; }
+.jamais { background: var(--encre); color: var(--creme); border-radius: 16px; padding: 30px; align-self: start; }
+.jamais h3 { color: var(--ocre); }
+.jamais p:last-child { margin: 0; }
+
+.lettre { background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: 40px; max-width: 760px;
+  margin: 34px auto 0; transform: rotate(-.6deg); box-shadow: 6px 8px 0 rgba(42,33,27,.1);
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(181,83,47,.08) 33px 34px); }
+.lettre p { font-size: 19px; }
+.signature { font-family: var(--main); font-size: 34px; color: var(--terre); margin: 10px 0 0; }
+
+.etapes { list-style: none; padding: 0; margin: 40px 0 0; counter-reset: e; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 72px 1fr; gap: 18px; padding-bottom: 30px; position: relative; }
+.etapes li::before { content: counter(e); font-family: var(--titre); font-size: 46px; line-height: 1; color: var(--terre);
+  font-style: italic; text-align: center; }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; left: 35px; top: 56px; bottom: 6px; border-left: 2px dashed var(--trait); }
+.etapes strong { font-family: var(--titre); font-size: 22px; display: block; margin-bottom: 4px; }
+.etapes p { margin: 0; color: var(--doux); }
+
+.tarif { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; margin-top: 34px; align-items: start; }
+.carte-prix { background: var(--papier); border: 2px solid var(--encre); border-radius: 16px; padding: 32px; box-shadow: 6px 6px 0 var(--encre); }
+.etiquette { display: inline-block; background: var(--ocre); color: var(--encre); font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 99px; transform: rotate(-2deg); }
+.montant { font-family: var(--titre); font-size: 68px; line-height: 1; margin: 16px 0 4px; }
+.montant s { font-size: 28px; color: var(--doux); margin-left: 10px; }
+.par { color: var(--doux); margin-bottom: 18px; }
+.coches { list-style: none; padding: 0; margin: 0 0 18px; }
+.coches li { padding: 6px 0 6px 30px; position: relative; }
+.coches li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 14px; height: 7px;
+  border-left: 3px solid var(--sauge); border-bottom: 3px solid var(--sauge); transform: rotate(-45deg); }
+.petit { font-size: 15px; color: var(--doux); }
+.a-cote p { margin-bottom: 22px; }
+.a-cote strong { font-family: var(--titre); font-size: 21px; display: block; }
+
+.garantie { display: grid; grid-template-columns: 150px 1fr; gap: 34px; align-items: center; }
+.tampon { width: 150px; height: 150px; border: 3px solid var(--terre); border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; text-align: center; color: var(--terre); font-family: var(--titre); font-weight: 700; font-size: 17px;
+  line-height: 1.2; transform: rotate(-12deg); outline: 2px dashed var(--terre); outline-offset: -12px; }
+
+.faq details { border-bottom: 2px solid var(--trait); padding: 18px 0; }
+.faq summary { font-family: var(--titre); font-size: 21px; cursor: pointer; list-style: none; padding-right: 30px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: -2px; font-size: 28px; color: var(--terre); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 12px 0 0; color: var(--doux); }
+
+.final { text-align: center; }
+.final h2 { margin-left: auto; margin-right: auto; }
+.adresse { margin-top: 22px; font-size: 17px; color: var(--doux); }
+.adresse button { font: inherit; font-size: 15px; background: none; border: 1.5px solid var(--doux); border-radius: 8px; padding: 3px 10px; margin-left: 8px; cursor: pointer; color: var(--encre); }
+
+footer { padding-top: 34px; padding-bottom: 44px; font-size: 15px; color: var(--doux); border-top: 2px solid var(--trait); }
+footer .conteneur { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* Pages légales */
 .legal { padding-top: 20px; padding-bottom: 60px; max-width: 760px; }
-.a-remplir { background: #fff3cd; padding: 0 4px; border-radius: 3px; }
-@media (max-width: 600px) { section { padding: 40px 0; } .logo { white-space: nowrap; } .bouton.leger { font-size: 14px; padding: 7px 12px; } }
+.legal h1 { font-size: 38px; }
+.legal h2 { font-size: 23px; margin: 30px 0 8px; max-width: none; }
+.a-remplir { background: #fbe7b5; padding: 0 4px; border-radius: 3px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .accroche, .deux-col, .tarif { grid-template-columns: 1fr; }
+  .accroche { gap: 40px; padding-bottom: 50px; }
+  .billet { transform: rotate(1deg); }
+  section { padding-top: 56px; padding-bottom: 56px; }
+  .lettre { padding: 26px 22px; }
+  .garantie { grid-template-columns: 1fr; justify-items: start; }
+  .tampon { width: 120px; height: 120px; font-size: 15px; }
+  .lien-haut { font-size: 15px; }
+  .souligne { white-space: normal; }
+}
