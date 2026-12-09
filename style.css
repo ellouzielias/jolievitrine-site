@@ -1,0 +1,39 @@
+:root { --vert: #006e6e; --vert-clair: #e6f2f2; --encre: #1d2626; --gris: #5b6666; --fond: #fbfaf7; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--encre);
+  background: var(--fond); line-height: 1.6; font-size: 17px; }
+a { color: var(--vert); }
+.conteneur { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+header.haut { padding: 22px 0; }
+header.haut .conteneur { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.logo { font-weight: 800; font-size: 22px; color: var(--vert); text-decoration: none; letter-spacing: -0.3px; }
+.bouton { display: inline-block; background: var(--vert); color: #fff; text-decoration: none; font-weight: 600;
+  padding: 13px 24px; border-radius: 10px; }
+.bouton:hover { background: #005656; }
+.bouton.leger { background: transparent; color: var(--vert); border: 2px solid var(--vert); padding: 9px 18px; }
+.accroche { padding-top: 56px; padding-bottom: 64px; }
+.accroche h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.8px; max-width: 760px; }
+.accroche p { font-size: 19px; color: var(--gris); max-width: 640px; margin: 0 0 28px; }
+section { padding: 56px 0; }
+section.teinte { background: var(--vert-clair); }
+h2 { font-size: 30px; margin: 0 0 28px; letter-spacing: -0.4px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.carte { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+.carte h3 { margin: 0 0 8px; font-size: 19px; }
+.carte p { margin: 0; color: var(--gris); }
+.num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--vert); color: #fff;
+  align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
+.prix { font-size: 44px; font-weight: 800; color: var(--vert); margin: 6px 0; }
+.prix s { font-size: 22px; color: var(--gris); font-weight: 400; margin-left: 8px; }
+ul.coches { list-style: none; padding: 0; margin: 16px 0 0; }
+ul.coches li { padding-left: 28px; position: relative; margin: 8px 0; }
+ul.coches li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); font-weight: 800; }
+.faq details { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { color: var(--gris); margin: 10px 0 0; }
+footer { padding: 36px 0 48px; font-size: 14px; color: var(--gris); border-top: 1px solid #e4e4e0; }
+footer .conteneur { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+.legal h1 { font-size: 32px; } .legal h2 { font-size: 21px; margin: 30px 0 8px; }
+.legal { padding-top: 20px; padding-bottom: 60px; max-width: 760px; }
+.a-remplir { background: #fff3cd; padding: 0 4px; border-radius: 3px; }
+@media (max-width: 600px) { section { padding: 40px 0; } .logo { white-space: nowrap; } .bouton.leger { font-size: 14px; padding: 7px 12px; } }
