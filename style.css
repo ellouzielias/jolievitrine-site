@@ -1,7 +1,7 @@
-/* Jolie Vitrine : tons chauds (crème, terre cuite, ocre, sauge), titres à empattements, petites touches faites main. */
+/* Jolie Vitrine, palette « Framboise et soleil » : framboise, jaune soleil, prune, menthe. Titres à empattements, touches faites main. */
 :root {
-  --creme: #f6efe4; --papier: #fffaf2; --encre: #2a211b; --doux: #6b5d52;
-  --terre: #b5532f; --terre-fonce: #8f3f22; --ocre: #e2b65c; --sauge: #6f7f5f; --trait: #e3d6c3;
+  --creme: #fff6e9; --papier: #fffdf8; --encre: #2b1b3d; --doux: #6a5878;
+  --terre: #e8456b; --terre-fonce: #c42f55; --ocre: #ffc94a; --sauge: #1f7a66; --menthe: #7fd1b9; --trait: #f1dccb;
   --titre: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --main: "Segoe Script", "Bradley Hand", "Snell Roundhand", cursive;
 }
@@ -39,9 +39,9 @@ header.haut .conteneur { display: flex; align-items: center; justify-content: sp
 .souligne svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .4em; }
 .accroche .intro { font-size: 20px; color: var(--doux); max-width: 34em; }
 .billet { background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: 30px 28px 24px;
-  transform: rotate(1.6deg); box-shadow: 6px 8px 0 rgba(42,33,27,.12); position: relative; }
+  transform: rotate(1.6deg); box-shadow: 6px 8px 0 rgba(43,27,61,.12); position: relative; }
 .billet::before { content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; margin-left: -48px;
-  background: rgba(226,182,92,.7); transform: rotate(-3deg); }
+  background: rgba(255,201,74,.8); transform: rotate(-3deg); }
 .billet h3 { font-family: var(--main); font-weight: 400; font-size: 26px; color: var(--terre); }
 .billet ul { list-style: none; padding: 0; margin: 0; }
 .billet li { padding: 9px 0 9px 30px; border-bottom: 1px dashed var(--trait); position: relative; }
@@ -51,10 +51,10 @@ header.haut .conteneur { display: flex; align-items: center; justify-content: sp
 
 /* Sections */
 section { padding-top: 80px; padding-bottom: 80px; }
-.papier { background: var(--papier); border-top: 2px solid var(--trait); border-bottom: 2px solid var(--trait); }
+.papier { background: #edf8f3; border-top: 2px solid #cfeadf; border-bottom: 2px solid #cfeadf; }
 .vague { display: block; width: 100%; height: 28px; margin-bottom: -2px; }
 .symptomes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
-.symptomes li { background: var(--creme); border-left: 5px solid var(--ocre); padding: 14px 18px; border-radius: 0 10px 10px 0; }
+.symptomes li { background: #fff; border-left: 5px solid var(--ocre); padding: 14px 18px; border-radius: 0 10px 10px 0; }
 .chute { font-family: var(--titre); font-size: 24px; font-style: italic; margin-top: 30px; }
 
 .deux-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-top: 34px; }
@@ -65,8 +65,8 @@ section { padding-top: 80px; padding-bottom: 80px; }
 .jamais p:last-child { margin: 0; }
 
 .lettre { background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: 40px; max-width: 760px;
-  margin: 34px auto 0; transform: rotate(-.6deg); box-shadow: 6px 8px 0 rgba(42,33,27,.1);
-  background-image: repeating-linear-gradient(transparent 0 33px, rgba(181,83,47,.08) 33px 34px); }
+  margin: 34px auto 0; transform: rotate(-.6deg); box-shadow: 6px 8px 0 rgba(43,27,61,.1);
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(232,69,107,.09) 33px 34px); }
 .lettre p { font-size: 19px; }
 .signature { font-family: var(--main); font-size: 34px; color: var(--terre); margin: 10px 0 0; }
 
