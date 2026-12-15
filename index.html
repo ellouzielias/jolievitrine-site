@@ -14,7 +14,7 @@
 <meta property="og:title" content="Des photos qui donnent envie de réserver votre logement">
 <meta property="og:description" content="Retouche des photos de votre annonce Airbnb ou Booking en 48 h, sans rien inventer. Dès 69 € par logement, satisfait ou remboursé.">
 <meta property="og:url" content="https://jolievitrine.fr/">
-<link rel="stylesheet" href="style.css?v=20261216">
+<link rel="stylesheet" href="style.css?v=20261216b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -254,7 +254,7 @@
     <div>
       <p class="surtitre">Qui je suis</p>
       <h2>Bonjour, je m'appelle Elias</h2>
-      <p>J'ai lancé Jolie Vitrine à Rouen avec une idée simple&nbsp;: beaucoup de logements sont bien mieux que leurs photos.
+      <p>J'ai lancé Jolie Vitrine avec une idée simple&nbsp;: beaucoup de logements sont bien mieux que leurs photos.
       L'hôte a tout préparé pour bien accueillir, et son annonce passe inaperçue.</p>
       <p>Je donne à ces logements des photos à leur hauteur, sans tricher&nbsp;: plus de lumière, des couleurs justes, des lignes
       droites, et pas un meuble qui change. Avec un prix affiché, et remboursé si vous n'êtes pas satisfait.</p>
@@ -292,7 +292,9 @@
   <p class="chapeau">Envoyez-moi le lien de votre annonce. Je vous réponds sous 24 heures avec un devis, sans engagement.</p>
   <a class="bouton" href="mailto:contact@jolievitrine.fr?subject=Mes%20photos%20Airbnb&amp;body=Bonjour%20Elias%2C%0D%0A%0D%0AVoici%20le%20lien%20de%20mon%20annonce%20%3A%20%0D%0A%0D%0A">Envoyer le lien de mon annonce
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <p class="aide-mail" id="aide-mail" hidden>Rien ne s'est ouvert&nbsp;? Votre ordinateur n'a sans doute pas de logiciel de messagerie. J'ai copié l'adresse pour vous&nbsp;: collez-la dans votre messagerie, ou écrivez-moi directement avec Gmail ou Outlook ci-dessous.</p>
   <p class="adresse">Ou écrivez à <strong>contact@jolievitrine.fr</strong><button type="button" id="copier">Copier</button></p>
+  <p class="webmail">Sur ordinateur, écrire avec <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@jolievitrine.fr&amp;su=Mes%20photos%20Airbnb&amp;body=Bonjour%20Elias%2C%0D%0A%0D%0AVoici%20le%20lien%20de%20mon%20annonce%20%3A%20%0D%0A%0D%0A" target="_blank" rel="noopener">Gmail</a> ou <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contact@jolievitrine.fr&amp;subject=Mes%20photos%20Airbnb&amp;body=Bonjour%20Elias%2C%0D%0A%0D%0AVoici%20le%20lien%20de%20mon%20annonce%20%3A%20%0D%0A%0D%0A" target="_blank" rel="noopener">Outlook</a></p>
 </div></section>
 
 </main>
@@ -306,6 +308,21 @@
 document.querySelectorAll('.comparateur').forEach(function (c) {
   var r = c.querySelector('input');
   r.addEventListener('input', function () { c.style.setProperty('--pos', r.value + '%'); });
+});
+document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var parti = false;
+    function marque() { parti = true; }
+    window.addEventListener('blur', marque, { once: true });
+    document.addEventListener('visibilitychange', marque, { once: true });
+    if (navigator.clipboard) navigator.clipboard.writeText('contact@jolievitrine.fr').catch(function () {});
+    setTimeout(function () {
+      if (parti || document.hidden) return;
+      var aide = document.getElementById('aide-mail');
+      aide.hidden = false;
+      aide.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1500);
+  });
 });
 document.getElementById('copier').addEventListener('click', function () {
   var b = this;

@@ -166,6 +166,9 @@ nav.menu a.bouton { color: #fff; }
 .final .chapeau { color: #c9d8d3; }
 .final .bouton { background: #fff; color: var(--sapin-fonce); }
 .final .bouton:hover { background: var(--pierre); }
+.final .aide-mail { margin: 22px auto 0; max-width: 34em; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 18px; font-size: 15px; color: #fff; }
+.final .webmail { margin-top: 10px; font-size: 15px; color: #c9d8d3; }
+.final .webmail a { color: #fff; font-weight: 600; }
 .final .adresse { margin-top: 22px; font-size: 15px; color: #c9d8d3; }
 .final .adresse strong { color: #fff; }
 .final button { font: inherit; font-size: 13px; margin-left: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5);
