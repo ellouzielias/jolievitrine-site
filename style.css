@@ -111,11 +111,6 @@ nav.menu a.bouton { color: #fff; }
 .etapes p { font-size: 15.5px; margin: 0; }
 
 /* Tarifs */
-.fondateur { margin: 40px auto 0; max-width: 760px; background: var(--sapin-pale); border: 1px solid var(--sapin); border-radius: var(--rayon); padding: 20px 26px; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
-.fondateur p { margin: 0; font-size: 16px; color: var(--texte); }
-.fondateur strong { color: var(--sapin-fonce); }
-.fondateur .lien-fleche { white-space: nowrap; }
-@media (max-width: 700px) { .fondateur { flex-direction: column; align-items: flex-start; } }
 .offres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; align-items: stretch; }
 .offre { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 34px 30px; display: flex; flex-direction: column; position: relative; }
 .offre.mise-en-avant { border: 1.5px solid var(--sapin); box-shadow: 0 24px 48px -28px rgba(31,77,67,.45); }
